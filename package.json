@@ -1,0 +1,39 @@
+{
+ "name": "meridian-fieldbook",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc --noEmit && vite build",
+  "preview": "vite preview",
+  "test": "vitest run tests/engine.test.ts",
+  "test:e2e": "playwright test",
+  "check": "npm test && npm run build && npm run test:e2e",
+  "geo": "node scripts/geo.mjs"
+ },
+ "dependencies": {
+  "@fontsource-variable/fraunces": "^6.0.0",
+  "@fontsource-variable/manrope": "^6.0.0",
+  "@turf/boolean-point-in-polygon": "^7.5.1",
+  "leaflet": "^1.9.4",
+  "lucide-react": "^1.96.0",
+  "pannellum": "^2.5.7",
+  "react": "^19.3.1",
+  "react-dom": "^19.3.1"
+ },
+ "devDependencies": {
+  "@playwright/test": "^1.66.1",
+  "@types/leaflet": "^1.9.23",
+  "@types/node": "^26.6.12",
+  "@types/react": "^19.3.4",
+  "@types/react-dom": "^19.3.0",
+  "@vitejs/plugin-react": "^6.4.0",
+  "prettier": "^3.10.3",
+  "topojson-client": "^3.1.0",
+  "typescript": "^7.1.2",
+  "vite": "^8.4.6",
+  "vitest": "^4.1.12",
+  "world-atlas": "^2.0.2"
+ }
+}
