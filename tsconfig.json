@@ -1,1 +1,15 @@
-{"compilerOptions":{"target":"ES2023","lib":["ES2023","DOM","DOM.Iterable"],"strict":true,"module":"ESNext","moduleResolution":"Bundler","resolveJsonModule":true,"skipLibCheck":true,"jsx":"react-jsx","types":["vite/client","google.maps","node"],"noEmit":true},"include":["src","tests","*.ts"]}
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "noEmit": true
+  },
+  "include": ["src", "tests", "*.ts"]
+}
