@@ -59,7 +59,7 @@ export function ViewerPanel({
   origin: Scene;
   rule: Config["rule"];
   ready: () => void;
-  skip: () => void;
+  skip?: () => void;
   active: boolean;
 }) {
   const [scene, setScene] = useState(origin),
@@ -201,15 +201,17 @@ export function ViewerPanel({
               </p>
               <div className="row">
                 <button onClick={back}>Retry Start</button>
-                <button onClick={skip}>Change Location</button>
+                {skip && <button onClick={skip}>Change Location</button>}
               </div>
             </>
           ) : (
             <>
               <span className="eyebrow">Finding your bearings…</span>
-              <button className="link" onClick={skip}>
-                Try another view
-              </button>
+              {skip && (
+                <button className="link" onClick={skip}>
+                  Try another view
+                </button>
+              )}
             </>
           )}
         </div>

@@ -495,8 +495,12 @@ export default function Game(props: Props) {
                   origin={p}
                   rule={cfg.rule}
                   ready={ready}
-                  fallback={r.live ? () => patch({ live: null }) : undefined}
-                  skip={omit}
+                  fallback={
+                    r.live && !r.started && !r.retry
+                      ? () => patch({ live: null })
+                      : undefined
+                  }
+                  skip={inspect ? undefined : omit}
                   active={!open}
                 />
               ) : (

@@ -179,3 +179,47 @@ test("endless works during search outages, allows finishing and practicing misse
   await click(p, "Practice Misses");
   await expect(button(p, "Reveal")).toBeEnabled();
 });
+test("a failed revisit preserves the scored starting camera", async ({
+  page: p,
+}) => {
+  const feature = {
+    id: "sample-camera",
+    collection: "sample-route",
+    geometry: { coordinates: [2.349, 48.867] },
+    properties: {
+      "pers:interior_orientation": { field_of_view: 360 },
+      "view:azimuth": 75,
+      license: "CC-BY-SA-4.0",
+      datetime: "2025-01-01",
+    },
+    assets: { sd: { href: "https://photos.example.org/sd.jpg" } },
+    providers: [{ name: "Fixture" }],
+    links: [
+      {
+        rel: "next",
+        href: "https://api.panoramax.xyz/api/collections/example",
+      },
+      {
+        rel: "license",
+        href: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
+    ],
+  };
+  await p.route("https://api.panoramax.xyz/api/search**", (r) =>
+    r.fulfill({
+      json: { features: [feature] },
+      headers: { "Access-Control-Allow-Origin": "*" },
+    }),
+  );
+  await click(p, "Play Endless");
+  await guess(p);
+  const before = await active(p);
+  expect(before.live?.id).toBe("sample-camera");
+  await p.route("https://photos.example.org/**", (r) => r.abort());
+  await click(p, "Revisit");
+  await expect(button(p, "Retry Start")).toBeVisible();
+  await expect(button(p, "Change Location")).toHaveCount(0);
+  await click(p, "Back to Result");
+  expect((await active(p)).live).toEqual(before.live);
+  await expect(p.locator(".result h2")).toContainText("Paris");
+});
